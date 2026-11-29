@@ -63,6 +63,8 @@ The lists above always run. Then read `architecture-plan.md` and check **only th
 - **R2** — the bucket/binding exists, upload and download work, private files are not public, and database metadata points at real objects.
 - **Auth** — login, logout, expired session, protected routes, and a logged-out visitor. Secrets stay server-side.
 - **Supabase** — production project and env vars, service-role key not in the client bundle, exposed data has an RLS/authorization story, production create/read/update paths work.
+- **Email (Resend or any sender)** — the sending domain shows as verified (`resend._domainkey.<domain>` TXT and `send.<domain>` MX resolve), and one real message per flow (confirmation, welcome, reminder) reached a real inbox. A 200 from the API and a saved row prove nothing: an unverified domain fails every send quietly.
+- **Panel roles** — when there's a staff panel with roles, each role is tested inside the database (`client-web-delivery` → `references/business-panel.md`), not only by hiding menu items.
 - **Convex** — production deployment, queries/mutations work, protected functions enforce auth. If the plan’s reason was realtime, prove it: window A shows a slot, window B books it, window A updates. “The booking saved” is not that test.
 
 ## Conversion journey checks (conditional)

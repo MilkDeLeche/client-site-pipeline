@@ -3,6 +3,19 @@
 All notable changes to this pipeline are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.33.0] — 2026-11-28
+
+- **Business panel, left the agency way** (new `client-web-delivery` → `references/business-panel.md`). For sites that come with a panel to run the business:
+  - **Roles** (owner, front desk, technician) enforced in the database. Restrictive policies, money stripped from shared functions for non-admins, a route guard, and a test as each role inside one rolled-back transaction.
+  - **One weekly reminders list** (services due, parts due, appointments). Each row says whether the email goes out by itself or needs the one-tap WhatsApp button. Anything called "automatic" must be checked: its trigger runs, the domain is verified, and a real message arrived. WhatsApp automation is only a quoted add-on.
+  - **A stats page.** By month, weekday and hour: booked, cancelled, no-shows, jobs, revenue. The slowest day, hour and month are marked only among open hours and completed months, with a CSV export. Plus a weekly agenda summary and export.
+  - **Test data reset before handoff.** Void payments, don't delete them.
+  - **Parts by km.** Target km plus a date estimate from readings or the customer's weekly km. One shared module feeds the panel and the daily email, and the Strava API limits are written down.
+  - **The main booking button measured until it opens instantly.** No full database client on that page, its code preloaded after load, and a throttled-phone median of 5.
+- **Email sets itself up, and the sending domain is a gate** (`references/email-marketing.md` §4). No setup button: the Worker prepares the segment, templates and automations itself, in the daily cron and before any event. It's versioned, locked so it never duplicates, and the panel shows its status. Nothing sends until the domain is verified ("Sign in to Cloudflare" in Resend), and API 200s and saved rows don't prove delivery. Events that happen before it's ready are held and sent later (the welcome backfill).
+- **Launch audit** checks the sending domain's DNS and one real email per flow, and that panel roles are tested in the database.
+- **Pending items** list the business-panel checks and put "domain verified" first under email.
+
 ## [1.32.0] — 2026-11-27
 
 - **Tool spotlight graphic in update brochures** (`client-web-delivery` → `references/update-brochure.md`). When an update names a tool with a recognizable logo, it gets a launch-style hero graphic instead of a plain number badge: the official logo on a tilted 3D glass tile with a lit edge, a reflection, a dark stage, a name label and a round version badge. It's built in code, with no credits. The logo comes only from the tool's official brand page, downloaded with the builder's yes, and the graphic follows that page's trademark terms.

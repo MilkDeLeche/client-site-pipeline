@@ -16,10 +16,11 @@ Start from the full menu below and keep only what applies to that client. For ea
 
 1. **Pipeline steps:** brand discovery, PRD, architecture plan, clone intake, build (Phase A, B, C), launch audit, security round (`client-site-security`), SEO. A step that was done once but should be rechecked after big changes says so ("security: recheck after the email marketing update").
 2. **Extras** (`references/extras.md`): logo loading animation, the loader-to-hero transition, motion-site template, social videos.
-3. **Email marketing** (`client-web-delivery` → `references/email-marketing.md`): domain verified in Resend, key set with `wrangler secret put`, automations set up, **"Time to design or bring the email template: pick one in Copymail and I'll adapt it to the brand"**, the first monthly newsletter, the owner's perk for the signup (if any).
+3. **Email marketing** (`client-web-delivery` → `references/email-marketing.md`): **domain verified in Resend (nothing sends until it is: check the DNS from the terminal and send one real email per flow)**, key set with `wrangler secret put`, automations prepared by the Worker, **"Time to design or bring the email template: pick one in Copymail and I'll adapt it to the brand"**, the first monthly newsletter, the owner's perk for the signup (if any).
 4. **Deliverables:** update brochure for the last update, billable up to date, handoff, pitch kit, mockups, hype set, launch reel, ads.
 5. **The owner's to-dos:** things only they can do (a domain, a Google Business Profile change, a photo, a sign to repaint), copied from the setup-list.
-6. **Rechecks:** dependency updates (`npm audit`), the responsive audit after design changes, the launch audit after the home page changes.
+6. **Business panel** (`client-web-delivery` → `references/business-panel.md`), when the site has one: roles tested in the database, the reminders list checked against what really goes out by itself, stats with enough data, test data reset before handoff, the main booking button measured on a throttled phone, Strava or WhatsApp automation only as a quoted add-on.
+7. **Rechecks:** dependency updates (`npm audit`), the responsive audit after design changes, the launch audit after the home page changes.
 
 ## Shape
 

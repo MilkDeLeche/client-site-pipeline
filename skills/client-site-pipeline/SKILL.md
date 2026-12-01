@@ -1,6 +1,6 @@
 ---
 name: client-site-pipeline
-description: Ordered end-to-end workflow for a client site clone — brand discovery (creative direction), client setup-list, architecture plan, clone intake, clone/build, launch audit, security test, then SEO, then a client handoff. Use when starting a client website (including from a seed PRD that is just the client's current site link, or as a near-final pitch built before the sale), cloning a template, choosing hosting/database/auth, or when the user mentions brand-discovery, clone-intake, clone-workflow, client-web-delivery, launch-audit, client-site-security, pentest, or seo together. Required order; do not skip ahead. When the builder says "start the pipeline", say the Phase A port line first, then ask whether reference/ exists. That folder must hold the template link and the template code. A licensed Temlis or Envato template is ported into Astro or React. Do not rebrand or redesign it in that pass.
+description: Ordered end-to-end workflow for a client site clone — brand discovery (creative direction), client setup-list, architecture plan, clone intake, clone/build, launch audit, security test, then SEO, then a client handoff. Use when starting a client website (including from a seed PRD that is just the client's current site link, or as a near-final pitch built before the sale), cloning a template, choosing hosting/database/auth, or when the user mentions brand-discovery, clone-intake, clone-workflow, client-web-delivery, launch-audit, client-site-security, pentest, or seo together. Required order; do not skip ahead. When the builder says "start the pipeline", say the Phase A port line first, then ask whether reference/ exists. That folder must hold the template link and the template code. A licensed template, from any marketplace, is ported into Astro or React. Do not rebrand or redesign it in that pass.
 ---
 
 # Client site pipeline
@@ -25,7 +25,7 @@ When the builder says "start the pipeline", do `references/kickoff.md` section 0
 
 ## Phase A is a port. Phase B is a rebrand.
 
-The builder buys the design. Temlis, Envato, MotionSites, Webflow, and Framer are licensed templates. Envato often arrives as HTML/CSS/JS files. Temlis and the others often arrive as a live demo that looks like a real agency. Both are the same job.
+The builder buys the design. A licensed template is the same job for every client, whichever marketplace it came from (Temlis, Envato, MotionSites, Webflow, Framer, or another). Sometimes the files are HTML/CSS/JS. Sometimes the demo is a live site that looks like a real agency. Both are the same job.
 
 **Phase A.** Port that HTML/CSS/JS into Astro, or into React if the project is already React. The only change is the syntax the framework requires. Class names, CSS values, DOM nesting, copy, colors, fonts, images, and the template's own motion scripts stay. Follow the port contract in `clone-workflow`. Before writing code, state: `Phase A port. Source: <files or URL>. Framework: Astro or React. Phase B: not started.`
 
@@ -33,7 +33,7 @@ The builder buys the design. Temlis, Envato, MotionSites, Webflow, and Framer ar
 
 A licensed demo with named clients is still Phase A. Do not relabel it a reference brand. Do not write what you would take from it. Do not invent a layout. The "real company, study only" test applies only when the builder does not own a license for that site.
 
-The source for that port is the project `reference/` folder: `referencelink.txt` for the URL, and the code beside it (`referencecode.txt`, or HTML/CSS/JS in `reference/` or `reference/template/`).
+The source for that port is this project's `reference/` folder. It needs the template URL and the template code (HTML/CSS/JS, a zip, or a code dump). File names are not fixed. Nothing in the folder is reused from another client.
 
 ## Changing the pipeline (this rule is never skipped)
 

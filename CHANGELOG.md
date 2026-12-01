@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.34.0] — 2026-11-30
 
-- **"Start the pipeline" reads the Phase A port line first** (`references/kickoff.md` section 0). The first message states that a licensed template (Temlis, Envato, MotionSites, Webflow, Framer) is ported into Astro or React, and that Phase B has not started. Then it asks whether `reference/` exists. That folder has to hold `referencelink.txt` and the template code (`referencecode.txt`, or HTML/CSS/JS). A demo with named clients stays a template. The rebrand waits until the builder asks.
+- **"Start the pipeline" reads the Phase A port line first** (`references/kickoff.md` section 0). The first message states that a licensed template is ported into Astro or React, and that Phase B has not started. Then it asks whether `reference/` exists. That folder has to hold this client's template URL and the template code (HTML/CSS/JS, a zip, or a code dump). File names are not fixed, and nothing is reused from another client. A demo with named clients stays a template. The rebrand waits until the builder asks.
 
 ## [1.33.0] — 2026-11-28
 

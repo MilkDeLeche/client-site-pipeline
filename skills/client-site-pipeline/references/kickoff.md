@@ -10,7 +10,7 @@ Say this:
 
 > Phase A port. Source: the files in `reference/`. Framework: Astro. Phase B: not started.
 >
-> This is a licensed template (Temlis, Envato, MotionSites, Webflow, Framer). Port its HTML/CSS/JS into Astro. Use React only if the project is already React.
+> This is a licensed template the builder bought. Port its HTML/CSS/JS into Astro. Use React only if the project is already React. The same rule applies to every client.
 >
 > Allowed change: framework syntax. Keep the template's class names, CSS values, DOM, copy, colors, fonts, images, and motion scripts.
 >
@@ -20,11 +20,11 @@ Then ask, and wait:
 
 > Does the `reference/` folder exist?
 
-- **Yes.** Open `reference/`. It needs both of these, and nothing else counts as having them:
-  - **The link.** `reference/referencelink.txt`, one URL.
-  - **The code.** HTML/CSS/JS in `reference/` or `reference/template/`, or `reference/referencecode.txt`.
-  If either is missing, name the missing one and stop. Do not fetch a different page to fill the gap, and do not start the rebrand. If both are there, put the real path and the URL into the Phase A line (`Phase A port. Source: <path and URL>. Framework: Astro or React. Phase B: not started.`) and go on to section 1. Those files are the licensed source. Phase A ports them. Phase B waits until the builder asks.
-- **No.** Tell the builder to create `reference/`, put the template URL in `referencelink.txt`, and put the template code next to it. Do not port until both are there. Then continue with section 1 only if they are starting a pitch and do not have a template yet.
+- **Yes.** Open `reference/`. File names differ by project. What matters is that both of these are in the folder, or in `reference/template/`:
+  - **The link.** One template URL.
+  - **The code.** The licensed HTML/CSS/JS, a zip of those files, or a code dump.
+  If either is missing, say which one and stop. Do not fetch a different page to fill the gap, and do not start the rebrand. If both are there, put the real path and the URL into the Phase A line (`Phase A port. Source: <path and URL>. Framework: Astro or React. Phase B: not started.`) and go on to section 1. Those files are the licensed source for this client. Phase A ports them. Phase B waits until the builder asks.
+- **No.** Tell the builder to create `reference/` and put this client's template URL and template code in it. Do not port until both are there. Then continue with section 1 only if they are starting a pitch and do not have a template yet.
 
 ## 1. Read the builder profile
 

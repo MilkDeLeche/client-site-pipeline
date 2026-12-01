@@ -8,9 +8,11 @@ When the builder says "start the pipeline", this section is the whole first mess
 
 Say this:
 
-> Phase A port. Source: the files in `reference/`. Framework: Astro. Phase B: not started.
+> Phase A port. Source: the files in `reference/`. Framework: Astro or React, from this job. Phase B: not started.
 >
-> This is a licensed template the builder bought. Port its HTML/CSS/JS into Astro. Use React only if the project is already React. The same rule applies to every client.
+> This is a licensed template the builder bought. Port its HTML/CSS/JS into the framework this job needs. Astro when the job is pages. React when it is an app, or when the builder says React. The same rule applies to every client.
+>
+> A database is not part of the port. Use Supabase when this job stores records or needs logins, and write that in `architecture-plan.md`. A site that is only pages does not get one.
 >
 > Allowed change: framework syntax. Keep the template's class names, CSS values, DOM, copy, colors, fonts, images, and motion scripts.
 >
@@ -23,7 +25,7 @@ Then ask, and wait:
 - **Yes.** Open `reference/`. File names differ by project. What matters is that both of these are in the folder, or in `reference/template/`:
   - **The link.** One template URL.
   - **The code.** The licensed HTML/CSS/JS, a zip of those files, or a code dump.
-  If either is missing, say which one and stop. Do not fetch a different page to fill the gap, and do not start the rebrand. If both are there, put the real path and the URL into the Phase A line (`Phase A port. Source: <path and URL>. Framework: Astro or React. Phase B: not started.`) and go on to section 1. Those files are the licensed source for this client. Phase A ports them. Phase B waits until the builder asks.
+  If either is missing, say which one and stop. Do not fetch a different page to fill the gap, and do not start the rebrand. If both are there, put the real path and the URL into the Phase A line (`Phase A port. Source: <path and URL>. Framework: Astro or React. Phase B: not started.`). Name the framework from this job before any port code: Astro for pages, React for an app. If it could be either, ask once. Those files are the licensed source for this client. Phase A ports them into that framework. Supabase is Phase C, and only when the architecture plan names it. Phase B waits until the builder asks.
 - **No.** Tell the builder to create `reference/` and put this client's template URL and template code in it. Do not port until both are there. Then continue with section 1 only if they are starting a pitch and do not have a template yet.
 
 ## 1. Read the builder profile

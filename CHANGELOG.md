@@ -3,6 +3,10 @@
 All notable changes to this pipeline are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.35.0] — 2026-11-30
+
+- **Framework and database follow the job.** Astro when the site is pages. React when it is an app, or when the builder says React. Ask once if it could be either. Supabase when the job stores records or needs logins, including when the template looked static. A page-only site does not get a database. Supabase is wired in Phase C, after `architecture-plan.md` names it. The Phase A port does not assume Astro.
+
 ## [1.34.0] — 2026-11-30
 
 - **"Start the pipeline" reads the Phase A port line first** (`references/kickoff.md` section 0). The first message states that a licensed template is ported into Astro or React, and that Phase B has not started. Then it asks whether `reference/` exists. That folder has to hold this client's template URL and the template code (HTML/CSS/JS, a zip, or a code dump). File names are not fixed, and nothing is reused from another client. A demo with named clients stays a template. The rebrand waits until the builder asks.

@@ -27,7 +27,7 @@ When the builder says "start the pipeline", do `references/kickoff.md` section 0
 
 The builder buys the design. A licensed template is the same job for every client, whichever marketplace it came from (Temlis, Envato, MotionSites, Webflow, Framer, or another). Sometimes the files are HTML/CSS/JS. Sometimes the demo is a live site that looks like a real agency. Both are the same job.
 
-**Phase A.** Port that HTML/CSS/JS into Astro, or into React if the project is already React. The only change is the syntax the framework requires. Class names, CSS values, DOM nesting, copy, colors, fonts, images, and the template's own motion scripts stay. Follow the port contract in `clone-workflow`. Before writing code, state: `Phase A port. Source: <files or URL>. Framework: Astro or React. Phase B: not started.`
+**Phase A.** Port that HTML/CSS/JS into the framework this job needs. Astro when the job is pages. React when the job is an app (accounts, a dashboard, a panel, stored bookings) or the builder says React. If it could be either, ask once. Do not assume Astro. The only change during the port is the syntax that framework requires. Class names, CSS values, DOM nesting, copy, colors, fonts, images, and the template's own motion scripts stay. Follow the port contract in `clone-workflow`. Before writing code, state: `Phase A port. Source: <files or URL>. Framework: Astro or React. Phase B: not started.`
 
 **Phase B does not run in that pass.** Rebrand starts when the builder asks to rebrand. Until then the port stays the template, so the builder can pick a section and pull it.
 
@@ -191,7 +191,7 @@ Do not invent a fact to fill the data file, and do not invent a service to fill 
 
 ## Architecture gate
 
-Do not start Phase C, and do not provision a database, auth, object storage, or a server runtime, unless `architecture-plan.md` exists and names that system with a reason. Astro stays the framework unless the user explicitly overrides it. Cloudflare Workers is the standard host for every project; a site already live elsewhere moves over as a named step in the plan, with the old URL redirected. A static marketing site stays static: no login, no R2, no server-rendered pages, just because those exist. The only standing exception is the capture API Worker + D1 from the live showcase standard: a `subscribers` table, plus an `inquiries` table when the PRD's `primary_action` is a form.
+Do not start Phase C, and do not provision a database, auth, object storage, or a server runtime, unless `architecture-plan.md` exists and names that system with a reason. The framework comes from the job, written in that plan before the port: Astro for pages, React for an app. Ask once when it could be either. Cloudflare Workers is the standard host for every project; a site already live elsewhere moves over as a named step in the plan, with the old URL redirected. A site that is only pages stays without a database. A job that stores records or needs logins uses Supabase, with the reason in the plan. Do not add Supabase because it is available, and do not skip it because the visual source was a static template. The standing capture exception is still the API Worker + D1 from the live showcase standard: a `subscribers` table, plus an `inquiries` table when the PRD's `primary_action` is a form. That capture table is not a substitute for Supabase when the job has real records.
 
 ## After step 5
 

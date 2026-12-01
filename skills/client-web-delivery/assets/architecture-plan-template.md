@@ -1,5 +1,5 @@
 ---
-framework: astro
+framework: astro          # astro or react, from this job. Astro for pages. React for an app. Do not leave astro in place when the job needs React.
 locales: [en, es]            # primary first; every site ships a second language (live showcase standard)
 
 deployment:
@@ -74,7 +74,7 @@ features:
 
 ## Not selected
 
-- Database: {{none / why not Supabase / why not Convex}}
+- Database: {{supabase, and the records it holds / none, and why this job has no records / convex, and the live behavior}}
 - Auth: {{none unless a protected area exists}}
 - R2: {{none unless someone uploads after launch}}
 - D1: subscribers table (email capture), plus inquiries when the primary action is a form. Anything else in D1 needs its own reason.

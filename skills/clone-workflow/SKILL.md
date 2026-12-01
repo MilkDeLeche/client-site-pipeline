@@ -47,7 +47,7 @@ below before writing a single line of your own CSS.
 
 Phase A and Phase B are different jobs. Doing both in one pass is a failed clone.
 
-**Phase A — port the licensed template into Astro or React.** You are a porter. You are not the designer. The builder already bought the design (Temlis, Envato, MotionSites, Webflow, Framer, or another marketplace). Your job is to rewrite that HTML/CSS/JS in the project framework so the page can be picked apart later. Astro is the default. Use React only when the project is already React or the builder says React.
+**Phase A — port the licensed template into Astro or React.** You are a porter. You are not the designer. The builder already bought the design (Temlis, Envato, MotionSites, Webflow, Framer, or another marketplace). Your job is to rewrite that HTML/CSS/JS in the framework this job needs, so the page can be picked apart later. Astro when the job is pages. React when the job is an app or the builder says React. If `architecture-plan.md` already names the framework, use that. If it could be either, ask once. Do not assume Astro. Do not add Supabase during the port. Supabase is Phase C, when the plan says this job stores records or needs logins.
 
 **Phase B — rebrand.** Swap copy, images, links, logo, and brand colors. It does not start in the same pass as Phase A. It starts only after Phase A is verified and the builder asks for the rebrand. "Clone it," "I'll rebrand later," and "I need it so I can pick and pull" are Phase A. They are not permission to begin Phase B.
 

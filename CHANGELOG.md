@@ -3,6 +3,11 @@
 All notable changes to this pipeline are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.36.0] — 2026-11-30
+
+- **Every rebrand researches the niche first** (`copy-bank`). Before any headline or tagline, look up how buyers in that trade talk, on Reddit, forums, reviews, and the web. An existing trade file does not skip it. The most-used lines in the niche stay off the page.
+- **Every port drops the template seller's tracking.** Pixels, analytics snippets, and domain-verification tags (a Facebook pixel, visitors.now, a Facebook domain-verification tag, and anything else tied to the seller's account) come out during Phase A. Leaving them would send this client's visitors to the seller. The launch audit greps the build for them.
+
 ## [1.35.0] — 2026-11-30
 
 - **Framework and database follow the job.** Astro when the site is pages. React when it is an app, or when the builder says React. Ask once if it could be either. Supabase when the job stores records or needs logins, including when the template looked static. A page-only site does not get a database. Supabase is wired in Phase C, after `architecture-plan.md` names it. The Phase A port does not assume Astro.

@@ -185,7 +185,7 @@ A `near-final-pitch` is built before the sale but must read as about 99% done:
 ## 7. Phase B sequence
 
 1. Read the PRD, `creative-direction.md` and the facts file; note confirmed, proposed and missing facts.
-2. Research (section 1) and log it in the PRD. Write the buyer list by situation.
+2. Research (section 1) and log it in the PRD. Write the buyer list by situation. On every template, run `copy-bank` §2 before any headline: Reddit, forums, reviews, and the web, for this niche, even when `industries/` already has the trade. Add what this job finds. Then write candidates. A line with no buyer words behind it does not ship.
 3. Walk the verified Phase A clone on desktop and phone; write the design-grammar inventory.
 4. Open every client file and write `media-inventory.md`. Then write `language-bank.md` §5–6 with `copy-bank` (candidates, filter, shortlist), and `section-purpose-map.md`, whose hook bank points to the shortlist.
 5. **Present a short rebrand plan:** the buyer situations and the hook shortlist from `language-bank.md`, hero message, the named services and packages, section order, proof, image assignments from `media-inventory.md`, primary CTA, any `GRAMMAR_ADDITION` or removal with its reason, and any `CONFLICT`. It must answer in one sentence: **what does the page still fail to do for the buyer, and should an existing section pattern be duplicated to do it?** For example, all the proof hidden one slide at a time → reuse the template's project grid as a proof row; every lead arrives as a blank message → add one qualifying field from the existing form controls. "Nothing" is an allowed answer; skipping the question is not. Wait for approval of structural items.

@@ -30,6 +30,7 @@ Run this before any website goes live. It has two halves: **technical ship-readi
 10. **Alt text** — every `<img>` has `alt` (decorative images → `alt=""`). Count imgs vs imgs-with-alt.
 11. **No exposed source maps** — no `.map` files in the build output; they leak your original source. Turn off the bundler's production sourcemap option (Vite `build.sourcemap: false`, etc.).
 12. **No exposed secrets / public storage** — no `.env`, service-account keys (`*key*.json`), tokens, or credentials in the build output or in `public/` (which ships verbatim). Confirm any cloud storage bucket is not publicly listing or serving private files. Secrets live in env vars, never web-served.
+12b. **No template-seller tracking** — grep the built HTML and JS for `fbq`, `fbevents.js`, `facebook-domain-verification`, `visitors.now`, and any other pixel, analytics, or domain-verification ID that came with the template. Those accounts belong to the seller. A hit is a fail. This client's analytics, if `architecture-plan.md` names one, is a different snippet and loads only after the cookie banner accepts.
 - **Links into the home page land somewhere** — every `/#section` link on every page (privacy, 404, quote, the menu of an older design) matches an `id` on that home. The script lists the dead ones (`[12c]`).
 
 **Companion checks** — run `antislop-human`'s contrast checker on the built pages, and antislop's Delivery Gate on everything Phase B/C added. Both skills are required by `client-site-pipeline`; if they're missing, stop and give the install commands from there.

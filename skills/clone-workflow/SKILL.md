@@ -1,6 +1,6 @@
 ---
 name: clone-workflow
-description: Clone a real website into a client-ready Astro mockup at near-100% visual fidelity, then rebrand it for a different business, guided by the PRD's intent section by section (references/intent-aware-rebrand.md), then connect only the functionality named in architecture-plan.md. Use when handed a template to clone, a computed-style DOM dump, a reference screenshot, or a screen recording of a site's scroll/hover motion — or when asked to build website concepts or mockups for a business based on an existing site. Covers reading motion out of a video with ffmpeg contact sheets, motion implementation rules, folder conventions, and content-integrity rules for the rebrand pass.
+description: Phase A ports a licensed template (Temlis, Envato HTML/CSS/JS, MotionSites, Webflow, Framer) into Astro or React. The only change is framework syntax. Class names, CSS values, DOM, copy, colors, fonts, images, and the template's motion scripts stay. Phase B rebrands that port later, only when the builder asks, guided by the PRD (references/intent-aware-rebrand.md), then Phase C connects only what architecture-plan.md names. Use when handed a template, a DOM dump, a screenshot, or a motion video. A Temlis or marketplace demo with named clients is still the licensed template. Do not study it, restyle it, or start Phase B during the port.
 ---
 
 # Template Clone Workflow
@@ -43,49 +43,46 @@ below before writing a single line of your own CSS.
 
 ---
 
-## The non-negotiable gate: clone first, rebrand later — as two separate, verified phases
+## The non-negotiable gate: Phase A is a port. Phase B is a rebrand.
 
-This is the rule the rest of this doc assumes. Violating it is the single most
-common way a "clone" turns into a redesign that happens to be inspired by the
-original.
+Phase A and Phase B are different jobs. Doing both in one pass is a failed clone.
 
-**Phase A — Template clone. Zero client content.**
+**Phase A — port the licensed template into Astro or React.** You are a porter. You are not the designer. The builder already bought the design (Temlis, Envato, MotionSites, Webflow, Framer, or another marketplace). Your job is to rewrite that HTML/CSS/JS in the project framework so the page can be picked apart later. Astro is the default. Use React only when the project is already React or the builder says React.
 
-- If you fetched real source (`reference/template/*.html`, `*.css`, `*.js`),
-  **port it into the framework close to verbatim.** Same class names, same
-  CSS rules, same DOM nesting. Do not invent a new class system, a new type
-  scale, or `clamp()`-based "equivalents" of the source's sizes — copy the
-  source's actual values. Reinterpreting the template into your own component
-  library is redesigning it, even when you're trying to be faithful.
-- Keep the **template's own** colors, fonts, copy, and images for this phase —
-  yes, even if a PRD or client data file already exists. Swapping brand color
-  or font before the template is verified means you're now debugging your
-  redesign against a moving target, not the template.
-- Keep the template's **own motion stack** where practical (the real GSAP/
-  Lenis/Splide/whatever scripts, or the copies saved during intake) rather
-  than a simplified hand-rolled substitute — a simplified reveal is a design
-  decision, and this phase has none of those yet.
-- Place this at a clearly separate, clearly labeled location (e.g. `/` while
-  nothing else is built yet, or `/design-1/` / `/template/` once other routes
-  exist) — never mixed into the same files as a prior rebrand attempt. If a
-  previous rebrand pass already exists, move it aside (e.g. `/wip/`) rather
-  than deleting it or building the faithful clone on top of it.
-- **Verify against the screenshot and the video, section by section, before
-  calling Phase A done.** This is step 3 below — it is not optional and it is
-  not the same as "it built without errors."
+**Phase B — rebrand.** Swap copy, images, links, logo, and brand colors. It does not start in the same pass as Phase A. It starts only after Phase A is verified and the builder asks for the rebrand. "Clone it," "I'll rebrand later," and "I need it so I can pick and pull" are Phase A. They are not permission to begin Phase B.
 
-**Phase B — Rebrand. Starts only after Phase A is verified** (against the
-reference media, and ideally with the user's explicit sign-off that the
-template matches). Phase B changes **content only** — copy, images, links,
-logo, and yes, brand colors once the client's identity calls for it. Fonts stay
-the families and weights the template loads unless the user directs a brand font.
-It does **not** touch layout, spacing, or DOM structure inherited from Phase A
-unless the user explicitly asks for a structural change. When the PRD shows a
-need the inherited layout can't meet (a missing CTA, a section the funnel
-needs, a section with no truthful content), propose it in the rebrand plan and
-build it only from the template's own grammar: its button variants where it
-places buttons, its fonts, its spacing, an existing section pattern. See
-`references/intent-aware-rebrand.md`.
+Before the first line of framework code, write this and then follow it:
+
+`Phase A port. Source: <files or URL>. Framework: Astro or React. Phase B: not started.`
+
+### What counts as the source
+
+| The builder handed you | What it is | What you do |
+|---|---|---|
+| HTML/CSS/JS files (an Envato zip, a Temlis export, a Webflow export) | The licensed template | Port those files. They outrank the live URL, a screenshot, and your judgment. |
+| A URL they say they bought or licensed, including a demo on its own domain | The same template, staged to look finished | Fetch its HTML/CSS/JS into `reference/template/` and port that. |
+| Some other company's live site, and they did not say they own a license | A reference brand | Study only. Do not port it. |
+
+Named clients, a team, a phone number, and a custom domain are normal on a Temlis or marketplace demo. Those signs do not flip a licensed template into a reference brand. Do not answer with what you would take from it. License settled that question: reproduce the template.
+
+### The only edits Phase A allows
+
+The framework requires a syntax change. Nothing else changes.
+
+- `.html` becomes `.astro` or `.jsx` / `.tsx`.
+- `<style>` and `<script>` move into that framework's slots.
+- Class names, CSS rules, DOM nesting, breakpoints, and pixel values are copied. Do not rename classes. Do not invent tokens. Do not replace a size with `clamp()` or a fluid scale.
+- Copy, colors, fonts, and images stay the template's, even when a PRD or client data file already exists.
+- Motion stays the template's own scripts (GSAP, Lenis, Splide, or whatever shipped in the zip). A hand-rolled fade-in is a different design. If a script cannot run, stop and name the script before you replace it.
+- Image paths may be retargeted so the copied assets load.
+
+A new component library, a cleaned-up layout, a dropped section, or a "faithful impression" is a redesign. Reset to the source files.
+
+Place the port at `/` while nothing else exists, or at `/design-1/` / `/template/` once other routes exist. If a rebrand already exists, move it to `/wip/`. Do not build the port on top of it.
+
+**Phase A is done when the running page matches the template section by section** (screenshot and video, step 3 below). A successful build is not done.
+
+**Phase B — Rebrand. Starts only after Phase A is verified** against the screenshot and video, and the builder asks for it. Phase B changes **content only** — copy, images, links, logo, and brand colors once the client's identity calls for it. Fonts stay the families and weights the template loads unless the builder directs a brand font. It does **not** touch layout, spacing, or DOM structure inherited from Phase A unless the builder explicitly asks for a structural change. When the PRD shows a need the inherited layout can't meet (a missing CTA, a section the funnel needs, a section with no truthful content), propose it in the rebrand plan and build it only from the template's own grammar: its button variants where it places buttons, its fonts, its spacing, an existing section pattern. See `references/intent-aware-rebrand.md`.
 
 ### Red flags that mean you skipped the gate
 
@@ -188,14 +185,9 @@ changes Phase A.
 Put every business fact in **one data file** (see `src/data/`), never inline in
 components. Phone, address, map link, ordering URLs — one source of truth.
 
-### 2. Clone the template from the code
+### 2. Port the template from the code
 
-Build it in Astro at full fidelity, as **Phase A** above: template's own
-markup, CSS, colors, fonts, copy, images. **Do not restructure, do not
-"improve".** If you have fetched real HTML/CSS, port it close to verbatim —
-transcribe the measured values exactly, don't re-derive them through a new
-class or type system. This is what makes it look like the original, not a
-sincere impression of it.
+This is Phase A above, and only Phase A. Read the licensed HTML/CSS/JS and write the same document in Astro, or in React when that is the project framework. Copy the class names, CSS rules, DOM nesting, and measured values. Do not restructure. Do not improve. Do not re-derive sizes through a new class or type system. The page should look like the template, not like an interpretation of it.
 
 ### 3. Verify against the screenshot, and fix
 

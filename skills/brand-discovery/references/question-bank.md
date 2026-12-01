@@ -82,7 +82,7 @@ A reference site is usually admired for one quality, not the whole thing. Find w
 | Volume of work | "They have so much work" | Nothing visual. Curate what exists, plan a shoot, size the site to the work | Pretending to have more |
 | Other | Their words | Write them down and ask once more | |
 
-A reference brand is still study-only (section 2 of `SKILL.md`). Only a licensed template is a clone candidate, and only when the quality they admire is how it looks.
+A reference brand the builder does not own is still study-only (section 2 of `SKILL.md`). A template the builder bought or licensed is cloned in full in Phase A, including when they have not named an admired quality yet. "Clone it, I'll rebrand later" is that order.
 
 ## Industry add-ons
 

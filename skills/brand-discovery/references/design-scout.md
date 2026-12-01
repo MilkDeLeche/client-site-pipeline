@@ -23,7 +23,7 @@ Sites that do this job well, for this trade or a neighboring one. Where to look:
 - Godly, Siteinspire, One Page Love and Httpster for a wider look.
 - The best real businesses in the trade, found in the market read.
 
-For each reference record the link, the one quality worth taking, and what doesn't transfer. A real company's site is studied, never cloned (`SKILL.md` section 2).
+For each reference record the link, the one quality worth taking, and what doesn't transfer. A real company's site the builder does not own is studied, never cloned (`SKILL.md` section 2). A template the builder bought is cloned in Phase A even when its demo is staged as an agency with named clients.
 
 ## 3. The template search brief
 
@@ -86,4 +86,4 @@ A realtor with good listing photos and one agent: close is Industry: Real Estate
 
 ## 4. Note what each source costs
 
-Next to every candidate: subscription the builder has (free to try), paid per template (bought when it's the one), or a real company (study only). `clone-intake` still vets the chosen template against `creative-direction.md` before Phase A.
+Next to every candidate: subscription the builder has (free to try), paid per template (bought when it's the one), or a real company the builder does not own (study only). Once the builder says they bought it, it is a clone, not a study. `clone-intake` still vets the chosen template against `creative-direction.md` before Phase A, and a "looks like a real agency" demo does not block the clone.

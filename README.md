@@ -59,7 +59,7 @@ flowchart LR
     E -.->|rebuild: snapshot URLs first| C
 ```
 
-**One start.** Say "start the pipeline" and it reads the builder's saved answers, asks whether to find a business to pitch or use one already in mind, takes one brief, and runs to a finished pitch with two pauses: the template pick and the approval before anything goes out. Around the six steps it also carries weekly ads from Krea Ad Studio, a guard that keeps `deliverables/` out of git, prospecting, a brand kit for owners without one, mockups, a hype set, a launch reel, a proposal, an owner sheet, outreach drafts and a pitch tracker ([kickoff](skills/client-site-pipeline/references/kickoff.md)).
+**One start.** Say "start the pipeline" and the first message is the Phase A port line, then a check that `reference/` exists and holds the template link plus the template code. After that it reads the builder's saved answers, asks whether to find a business to pitch or use one already in mind, takes one brief, and runs to a finished pitch with two pauses: the template pick and the approval before anything goes out. Around the six steps it also carries weekly ads from Krea Ad Studio, a guard that keeps `deliverables/` out of git, prospecting, a brand kit for owners without one, mockups, a hype set, a launch reel, a proposal, an owner sheet, outreach drafts and a pitch tracker ([kickoff](skills/client-site-pipeline/references/kickoff.md)).
 
 The orchestrator skill — [`client-site-pipeline`](skills/client-site-pipeline/SKILL.md) —
 is what an agent reads first. It enforces the order, names the current step out

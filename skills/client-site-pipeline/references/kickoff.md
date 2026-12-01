@@ -2,6 +2,30 @@
 
 How a job starts and how it runs to a finished pitch without stopping to ask what the builder has already answered.
 
+## 0. Read this before anything else
+
+When the builder says "start the pipeline", this section is the whole first message. Say it before the builder profile, before "find a business or have one in mind", and before opening the live site. Do not study the link. Do not decide it is a reference brand. Do not start Phase B.
+
+Say this:
+
+> Phase A port. Source: the files in `reference/`. Framework: Astro. Phase B: not started.
+>
+> This is a licensed template (Temlis, Envato, MotionSites, Webflow, Framer). Port its HTML/CSS/JS into Astro. Use React only if the project is already React.
+>
+> Allowed change: framework syntax. Keep the template's class names, CSS values, DOM, copy, colors, fonts, images, and motion scripts.
+>
+> Do not rebrand. Do not study what to take. Do not design a new layout. A demo with named clients is still the template.
+
+Then ask, and wait:
+
+> Does the `reference/` folder exist?
+
+- **Yes.** Open `reference/`. It needs both of these, and nothing else counts as having them:
+  - **The link.** `reference/referencelink.txt`, one URL.
+  - **The code.** HTML/CSS/JS in `reference/` or `reference/template/`, or `reference/referencecode.txt`.
+  If either is missing, name the missing one and stop. Do not fetch a different page to fill the gap, and do not start the rebrand. If both are there, put the real path and the URL into the Phase A line (`Phase A port. Source: <path and URL>. Framework: Astro or React. Phase B: not started.`) and go on to section 1. Those files are the licensed source. Phase A ports them. Phase B waits until the builder asks.
+- **No.** Tell the builder to create `reference/`, put the template URL in `referencelink.txt`, and put the template code next to it. Do not port until both are there. Then continue with section 1 only if they are starting a pitch and do not have a template yet.
+
 ## 1. Read the builder profile
 
 `~/.client-site-pipeline/builder.json` (example: `assets/builder-profile.example.json`). It holds the builder's standing answers: the way of working (outbound or inbound), the antislop mode, the second language, the Krea credit budget per job, how cuts are approved, the prices, the tools that are never named to a client, and where to look for trends. **Never ask a question the profile answers.** If the file is missing, ask for those answers once, write the file, and carry on. Anything marked CONFIRM in it is the agent's reading: use it, and list it in the readiness report.

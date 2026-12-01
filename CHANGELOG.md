@@ -3,6 +3,10 @@
 All notable changes to this pipeline are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.34.0] — 2026-11-30
+
+- **"Start the pipeline" reads the Phase A port line first** (`references/kickoff.md` section 0). The first message states that a licensed template (Temlis, Envato, MotionSites, Webflow, Framer) is ported into Astro or React, and that Phase B has not started. Then it asks whether `reference/` exists. That folder has to hold `referencelink.txt` and the template code (`referencecode.txt`, or HTML/CSS/JS). A demo with named clients stays a template. The rebrand waits until the builder asks.
+
 ## [1.33.0] — 2026-11-28
 
 - **Business panel, left the agency way** (new `client-web-delivery` → `references/business-panel.md`). For sites that come with a panel to run the business:

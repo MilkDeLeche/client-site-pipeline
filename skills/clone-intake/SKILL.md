@@ -1,6 +1,6 @@
 ---
 name: clone-intake
-description: Intake checklist for template clones. Requires a live page URL plus JSX/HTML dumps saved as repo .txt files, captured while scrolled to the section being cloned. Use when cloning a site, redlining a section, starting a design mockup, or when the user pastes a DOM dump, reference.txt, or motion video.
+description: Intake checklist for template clones. Requires a live page URL plus JSX/HTML dumps saved as repo .txt files, captured while scrolled to the section being cloned. Use when cloning a site, redlining a section, starting a design mockup, or when the user pastes a DOM dump, reference.txt, or motion video. A template the builder bought, licensed, or said to clone is a clone even when the live demo has named clients, a team, and a custom domain. Do not treat that demo as a reference brand. "I'll rebrand later" means Phase A only.
 ---
 
 # Clone intake
@@ -17,7 +17,7 @@ Read `creative-direction.md` (`brand-discovery`). Then check each candidate link
 
 | Check | What to record |
 |---|---|
-| **Template or real company** | Templates: a marketplace page, `*.webflow.io` / `*.framer.website`, "Get template", demo copy. A real company's site (named team, real clients, a "website by" credit) is a reference brand: study it, never clone it. |
+| **Template or real company** | A template when it is a marketplace page, `*.webflow.io` / `*.framer.website`, "Get template", demo copy, **or the builder says they bought it, licensed it, or "clone this."** Named clients, a team, a phone number, or a custom domain on that demo do not make it a reference brand. A real company's site is study-only only when the builder does not own a license for it. When they do, clone it (Phase A). Do not report what you would take from it, and do not start the rebrand. |
 | **License** | Free, paid or unclear. Production needs it settled; it goes on the setup-list. |
 | **Look** | A plain name plus the designer's term, and whether it matches the chosen direction. |
 | **Size** | Screens tall, rough word count, number of sections. |
@@ -26,9 +26,20 @@ Read `creative-direction.md` (`brand-discovery`). Then check each candidate link
 | **Motion** | How much it moves, and whether toning it down would break it. |
 | **Claim slots** | Can the hero and work slots carry the client's real media (video, if that's the work)? Which slots need claims the client can't make (partner logos, awards) and will come out in Phase B? |
 | **Phone** | How the first screen and the menu read at phone width. |
-| **Clone cost** | Webflow exports readable HTML and CSS that port close to verbatim. Framer generates hashed classes and its own animation runtime: doable, but a slower Phase A. |
+| **Clone cost** | Webflow and Envato HTML/CSS port by copying the rules into Astro or React. Framer generates hashed classes and its own animation runtime: same port, slower. Either way Phase A does not redesign. |
 
 Verdict per candidate: **fits**, **fits with noted removals**, or **poor fit**. If two candidates land on the same direction, say so. If the user keeps a poor fit, record the tradeoff and their approval in `creative-direction.md` §7 and clone it faithfully anyway; the mismatch is a Phase B conversation, never a Phase A fix.
+
+## When the builder says clone only
+
+"I bought this," "clone it," "I'll rebrand later," and "I need it so I can pick and pull" mean one job: **Phase A, the port** in `clone-workflow`.
+
+Temlis demos and Envato HTML/CSS files are both licensed source. Named clients on a demo do not make it a reference brand.
+
+- Rewrite the HTML/CSS/JS as Astro, or as React if that is already the project. That syntax change is the whole task.
+- Keep class names, CSS values, copy, colors, fonts, images, and the template's motion scripts.
+- Do not write what you would take from it. Do not start Phase B.
+- A poor-fit note can be one line. It does not authorize a redesign.
 
 ## What to collect (you / the user)
 
@@ -86,16 +97,16 @@ If the URL is missing, ask for it. Do not pretend the dump is the source.
 JS to `reference/template/` before building anything.** This is not just
 another intake artifact — once it exists, it *outranks* the DOM dump for
 structure and outranks your own judgment entirely. `clone-workflow`'s first
-build pass should port this close to verbatim (same class names, same CSS
-rules), not reinterpret it into a new component/class system. Reinventing a
+build pass should port those files into Astro or React: same class names, same CSS
+rules, same DOM. The framework syntax is the only change. Reinventing a
 "faithful" version from scratch when the real source was sitting right there
-is the most common way a clone quietly turns into a redesign — see the gate in
+is a failed Phase A — see the gate in
 `clone-workflow`.
 
 ## Agent checklist (start of a clone or section redline)
 
 ```
-- [ ] Template vetted against creative-direction.md (template, not a real company; license noted; verdict recorded)
+- [ ] Template vetted against creative-direction.md (bought or licensed templates are clones even when the demo looks like a real agency; license noted; verdict recorded)
 - [ ] Live URL in the chat or PRD
 - [ ] Dump is a repo .txt (reference.txt, referencenew.txt, projects.txt, …)
 - [ ] For this section: dump was captured while that section was on screen

@@ -1,6 +1,6 @@
 ---
 name: client-site-pipeline
-description: Ordered end-to-end workflow for a client site clone — brand discovery (creative direction), client setup-list, architecture plan, clone intake, clone/build, launch audit, security test, then SEO, then a client handoff. Use when starting a client website (including from a seed PRD that is just the client's current site link, or as a near-final pitch built before the sale), cloning a template, choosing hosting/database/auth, or when the user mentions brand-discovery, clone-intake, clone-workflow, client-web-delivery, launch-audit, client-site-security, pentest, or seo together. Required order; do not skip ahead.
+description: Ordered end-to-end workflow for a client site clone — brand discovery (creative direction), client setup-list, architecture plan, clone intake, clone/build, launch audit, security test, then SEO, then a client handoff. Use when starting a client website (including from a seed PRD that is just the client's current site link, or as a near-final pitch built before the sale), cloning a template, choosing hosting/database/auth, or when the user mentions brand-discovery, clone-intake, clone-workflow, client-web-delivery, launch-audit, client-site-security, pentest, or seo together. Required order; do not skip ahead. When the builder says "start the pipeline", say the Phase A port line first, then ask whether reference/ exists. That folder must hold the template link and the template code. A licensed Temlis or Envato template is ported into Astro or React. Do not rebrand or redesign it in that pass.
 ---
 
 # Client site pipeline
@@ -18,6 +18,22 @@ Seven skills, steps 0–5 plus 4b, plus `copy-bank`, the shared hook library tha
 | 5 | `seo` | After it is live (or on a rebuild, snapshot URLs **before** step 3) | Crawlable HTML, GBP/NAP if local, no `noindex` left on, redirects if replacing an old site |
 
 Do not run 1 on a new client without 0 (`reference-only` skips 0). Do not run 3 without 2. Do not run 4 on the dev server — it needs `npm run build`. Do not run 4b against a write-up or the repo alone — it needs the host that answers for the domain and the live database. Do not run 5 as a substitute for 4 or 4b. DESIGN.md / TypeUI files are tokens only; they are not a step, and they encode a chosen direction without choosing it.
+
+## Start here
+
+When the builder says "start the pipeline", do `references/kickoff.md` section 0 before the profile, before prospecting, and before any other question. Say the Phase A port line, then ask whether `reference/` exists. The words to say are in that section. Do not paraphrase them into a study of the site.
+
+## Phase A is a port. Phase B is a rebrand.
+
+The builder buys the design. Temlis, Envato, MotionSites, Webflow, and Framer are licensed templates. Envato often arrives as HTML/CSS/JS files. Temlis and the others often arrive as a live demo that looks like a real agency. Both are the same job.
+
+**Phase A.** Port that HTML/CSS/JS into Astro, or into React if the project is already React. The only change is the syntax the framework requires. Class names, CSS values, DOM nesting, copy, colors, fonts, images, and the template's own motion scripts stay. Follow the port contract in `clone-workflow`. Before writing code, state: `Phase A port. Source: <files or URL>. Framework: Astro or React. Phase B: not started.`
+
+**Phase B does not run in that pass.** Rebrand starts when the builder asks to rebrand. Until then the port stays the template, so the builder can pick a section and pull it.
+
+A licensed demo with named clients is still Phase A. Do not relabel it a reference brand. Do not write what you would take from it. Do not invent a layout. The "real company, study only" test applies only when the builder does not own a license for that site.
+
+The source for that port is the project `reference/` folder: `referencelink.txt` for the URL, and the code beside it (`referencecode.txt`, or HTML/CSS/JS in `reference/` or `reference/template/`).
 
 ## Changing the pipeline (this rule is never skipped)
 
@@ -81,7 +97,7 @@ Most of these sites go up before the client pays, as a **near-final pitch**: it 
 
 **Every session, first:** run `node scripts/guard_private.mjs` in the project. It makes sure git ignores `deliverables/` and `discovery/`, untracks anything already committed there, and installs a pre-commit hook that refuses to commit them. Then check the weekly ads (`client-web-delivery` → `references/ad-studio.md`): for each active brand in the builder profile's `ads.brands`, if its log's next due date has passed, say so in one line before anything else ("It's week 2 for Timeless Media: run five more?").
 
-**When the builder says "start the pipeline":** follow `references/kickoff.md`. Read the builder profile (`~/.client-site-pipeline/builder.json`) and never ask what it answers. Ask one question: find a business to pitch (`references/prospecting.md`), or do they have one in mind? Take the brief, then run steps 0 to 3 and stop only twice: for the template pick, and before anything goes to an owner. Keep `pipeline-state.md` current so any session or tool can pick the job up, end with the readiness report, then draft the outreach (`references/outreach.md`). A new project folder comes from `scripts/scaffold.mjs`. On any project that has a `pipeline-state.md`, read it first, then `deliverables/pending-items-of-the-skill.md`, and say the top one or two open items in one line.
+**When the builder says "start the pipeline":** follow `references/kickoff.md` section 0 first. Say the Phase A port line, then ask whether `reference/` exists and check it for the link and the code. Do that before the builder profile and before any other question. After that check, read the builder profile (`~/.client-site-pipeline/builder.json`) and never ask what it answers. Ask whether to find a business to pitch (`references/prospecting.md`) or they have one in mind only once the reference check is done. Take the brief, then run steps 0 to 3 and stop only twice: for the template pick, and before anything goes to an owner. Keep `pipeline-state.md` current so any session or tool can pick the job up, end with the readiness report, then draft the outreach (`references/outreach.md`). A new project folder comes from `scripts/scaffold.mjs`. On any project that has a `pipeline-state.md`, read it first, then `deliverables/pending-items-of-the-skill.md`, and say the top one or two open items in one line. The port line and the reference check still come before that recap.
 
 **Which brand the builder works as (ask once per project, builder rule).** The builder works under more than one name: their agency brands or their own name. They're listed in the builder profile under `brands`. Before the first deliverable that carries the builder's name, ask which one this client sees, offering the profile's list as options:
 - deliverables that carry the name include the billable, the proposal, the pitch kit, the handoff, the owner sheet and the outreach;
@@ -118,6 +134,7 @@ Step 0 is not done without a `creative-direction.md` (template: `brand-discovery
 - **Skip for now** saves the step as `deferred`: a pitch can be built on the builder's labeled guess, and production treats it like a draft. Resume step 0 from the saved file when the pitch becomes paid work, the owner replies, the owner pushes back, or the client returns. Nothing collected before the skip is discarded.
 - A client who rejects or questions a built design, sends a competitor's site, or goes quiet in front of options goes to `brand-discovery` → `references/feedback-diagnosis.md` before any rebuild (Two ways of working, below). The previous direction is kept and the change logged.
 - `reference-only` skips step 0; Phase A runs as a pure fidelity clone.
+- A template the builder bought is ported in Phase A even when the live demo looks like a real agency. See **Phase A is a port. Phase B is a rebrand.** Phase B waits until the builder asks.
 - The PRD is canonical for the business, `creative-direction.md` for how it comes across. Conflicts between them become questions, never silent overwrites.
 - A template the user loves is not an approved direction. `clone-intake` checks the fit before Phase A; the direction never changes Phase A.
 
